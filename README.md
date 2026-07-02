@@ -1,4 +1,4 @@
-# 🦷 OdontoCare API
+# OdontoCare API
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-REST_API-black?logo=flask&logoColor=white)
@@ -12,9 +12,11 @@ OdontoCare API is a backend REST API built with **Python**, **Flask**, **SQLAlch
 
 The project simulates the backend system of a dental clinic network, allowing authenticated users to manage **patients**, **doctors**, **clinics** and **appointments** through JSON-based endpoints.
 
+This project was developed as part of a **Python C1 final project**, focusing on REST API development, authentication, database persistence, modular architecture and Docker-based deployment.
+
 ---
 
-## 🚀 Main Features
+## Main Features
 
 - JWT-based authentication.
 - User registration and login.
@@ -31,13 +33,54 @@ The project simulates the backend system of a dental clinic network, allowing au
 
 ---
 
-## 🧱 Project Architecture
+## Tech Stack
+
+| Area | Technology |
+|---|---|
+| Language | Python |
+| Backend Framework | Flask |
+| ORM | SQLAlchemy |
+| Authentication | Flask-JWT-Extended |
+| Database | SQLite |
+| External Client | Requests |
+| Containerization | Docker |
+
+---
+
+## Project Architecture
+
+```text
+Client / External Script
+        |
+        v
+Flask REST API
+        |
+        +-- Auth Blueprint
+        |     +-- Register
+        |     +-- Login
+        |
+        +-- Admin Blueprint
+        |     +-- Patients CRUD
+        |     +-- Doctors CRUD
+        |     +-- Clinics CRUD
+        |     +-- Appointments CRUD
+        |
+        v
+SQLAlchemy ORM
+        |
+        v
+SQLite Database
+```
+
+---
+
+## Project Structure
 
 ```text
 odontocare-api/
 │
 ├── odontocare/
-│   ├── app.py                  # Main Flask application factory
+│   ├── app.py                  # Main Flask application
 │   ├── extensions.py           # SQLAlchemy and JWT extensions
 │   ├── cliente.py              # External API client example
 │   │
@@ -59,7 +102,11 @@ odontocare-api/
 │   │   ├── centro.py
 │   │   └── cita.py
 │   │
+│   ├── config/
+│   │   └── __init__.py
+│   │
 │   └── utils/
+│       └── __init__.py
 │
 ├── carga_inicial.py            # CSV data loading and API test script
 ├── datos.csv                   # Initial sample data
@@ -71,41 +118,7 @@ odontocare-api/
 
 ---
 
-## 🔄 API Flow
-
-```mermaid
-flowchart TD
-    A[Client / External Script] --> B[Flask REST API]
-    B --> C[Auth Blueprint]
-    B --> D[Admin Blueprint]
-    C --> E[JWT Authentication]
-    D --> F[Patients CRUD]
-    D --> G[Doctors CRUD]
-    D --> H[Clinics CRUD]
-    D --> I[Appointments CRUD]
-    F --> J[(SQLite Database)]
-    G --> J
-    H --> J
-    I --> J
-```
-
----
-
-## 🛠 Tech Stack
-
-| Area | Technology |
-|---|---|
-| Language | Python |
-| Backend Framework | Flask |
-| ORM | SQLAlchemy |
-| Authentication | Flask-JWT-Extended |
-| Database | SQLite |
-| External Client | Requests |
-| Containerization | Docker |
-
----
-
-## ⚙️ Installation
+## Installation
 
 ### 1. Clone the repository
 
@@ -122,13 +135,13 @@ python -m venv venv
 
 ### 3. Activate the virtual environment
 
-#### Windows
+Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-#### macOS / Linux
+macOS / Linux:
 
 ```bash
 source venv/bin/activate
@@ -154,15 +167,15 @@ http://127.0.0.1:5000
 
 ---
 
-## 🐳 Run with Docker
+## Docker Usage
 
-Build the image:
+### Build the image
 
 ```bash
 docker build -t odontocare-api .
 ```
 
-Run the container:
+### Run the container
 
 ```bash
 docker run -p 5000:5000 odontocare-api
@@ -176,17 +189,17 @@ http://127.0.0.1:5000
 
 ---
 
-## 🔐 Authentication
+## Authentication
 
 Most administrative endpoints require a JWT token.
 
-### Register user
+### Register a user
 
 ```http
 POST /register
 ```
 
-Example body:
+Example request:
 
 ```json
 {
@@ -201,7 +214,7 @@ Example body:
 POST /login
 ```
 
-Example body:
+Example request:
 
 ```json
 {
@@ -226,7 +239,7 @@ Authorization: Bearer jwt_access_token
 
 ---
 
-## 📌 API Endpoints
+## API Endpoints
 
 ### General
 
@@ -257,6 +270,16 @@ Authorization: Bearer jwt_access_token
 | PUT | `/admin/pacientes/<id>` | Yes | Update patient |
 | DELETE | `/admin/pacientes/<id>` | Yes | Delete patient |
 
+Example request:
+
+```json
+{
+  "nombre": "Juan Pérez",
+  "telefono": "666111222",
+  "estado": "ACTIVO"
+}
+```
+
 ### Doctors
 
 | Method | Endpoint | Auth | Description |
@@ -266,6 +289,15 @@ Authorization: Bearer jwt_access_token
 | GET | `/admin/doctores/<id>` | Yes | Get doctor by ID |
 | PUT | `/admin/doctores/<id>` | Yes | Update doctor |
 | DELETE | `/admin/doctores/<id>` | Yes | Delete doctor |
+
+Example request:
+
+```json
+{
+  "nombre": "Carlos García",
+  "especialidad": "Ortodoncia"
+}
+```
 
 ### Clinics
 
@@ -277,6 +309,15 @@ Authorization: Bearer jwt_access_token
 | PUT | `/admin/centros/<id>` | Yes | Update clinic |
 | DELETE | `/admin/centros/<id>` | Yes | Delete clinic |
 
+Example request:
+
+```json
+{
+  "nombre": "Clínica Central",
+  "direccion": "Calle Mayor 12"
+}
+```
+
 ### Appointments
 
 | Method | Endpoint | Auth | Description |
@@ -287,11 +328,24 @@ Authorization: Bearer jwt_access_token
 | PUT | `/admin/citas/<id>` | Yes | Update appointment |
 | DELETE | `/admin/citas/<id>` | Yes | Delete appointment |
 
+Example request:
+
+```json
+{
+  "paciente_id": 1,
+  "doctor_id": 1,
+  "centro_id": 1,
+  "fecha": "2025-06-15",
+  "motivo": "Limpieza dental",
+  "estado": "PENDIENTE"
+}
+```
+
 ---
 
-## 🧪 Usage Examples
+## Usage Examples
 
-### 1. Register a user
+### Register a user
 
 ```bash
 curl -X POST http://127.0.0.1:5000/register \
@@ -299,7 +353,7 @@ curl -X POST http://127.0.0.1:5000/register \
   -d '{"username":"admin","password":"admin"}'
 ```
 
-### 2. Login
+### Login
 
 ```bash
 curl -X POST http://127.0.0.1:5000/login \
@@ -307,7 +361,7 @@ curl -X POST http://127.0.0.1:5000/login \
   -d '{"username":"admin","password":"admin"}'
 ```
 
-### 3. Create a patient
+### Create a patient
 
 ```bash
 curl -X POST http://127.0.0.1:5000/admin/pacientes \
@@ -316,7 +370,7 @@ curl -X POST http://127.0.0.1:5000/admin/pacientes \
   -d '{"nombre":"Juan Pérez","telefono":"666111222","estado":"ACTIVO"}'
 ```
 
-### 4. Create a doctor
+### Create a doctor
 
 ```bash
 curl -X POST http://127.0.0.1:5000/admin/doctores \
@@ -325,7 +379,7 @@ curl -X POST http://127.0.0.1:5000/admin/doctores \
   -d '{"nombre":"Carlos García","especialidad":"Ortodoncia"}'
 ```
 
-### 5. Create a clinic
+### Create a clinic
 
 ```bash
 curl -X POST http://127.0.0.1:5000/admin/centros \
@@ -334,7 +388,7 @@ curl -X POST http://127.0.0.1:5000/admin/centros \
   -d '{"nombre":"Clínica Central","direccion":"Calle Mayor 12"}'
 ```
 
-### 6. Create an appointment
+### Create an appointment
 
 ```bash
 curl -X POST http://127.0.0.1:5000/admin/citas \
@@ -345,7 +399,24 @@ curl -X POST http://127.0.0.1:5000/admin/citas \
 
 ---
 
-## 📥 Initial Data Loading
+## External Client Script
+
+The project includes an external Python client script:
+
+```bash
+python odontocare/cliente.py
+```
+
+The client script demonstrates:
+
+- Login request.
+- JWT token extraction.
+- Authenticated API request.
+- Consumption of protected endpoints using `requests`.
+
+---
+
+## Initial Data Loading
 
 The project includes a CSV loading script:
 
@@ -357,13 +428,15 @@ This script performs:
 
 1. Login.
 2. CSV reading from `datos.csv`.
-3. Creation of patients, doctors and clinics.
-4. Creation of a sample appointment.
-5. Listing of appointments.
+3. Creation of patients.
+4. Creation of doctors.
+5. Creation of clinics.
+6. Creation of a sample appointment.
+7. Listing of appointments.
 
 ---
 
-## 🧾 Sample Data
+## Sample Data
 
 The `datos.csv` file includes sample records for:
 
@@ -382,7 +455,7 @@ centro,Clinica Central,,,,Calle Mayor 12
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 Recommended screenshots to add:
 
@@ -407,7 +480,7 @@ Example usage in README:
 
 ---
 
-## ✅ Project Status
+## Project Status
 
 Current version: **v1.0.0**
 
@@ -426,7 +499,21 @@ Implemented:
 
 ---
 
-## 🧠 What I Learned
+## Security Notes
+
+This project uses JWT authentication to protect administrative routes.
+
+For educational purposes, the current implementation should be improved before production use. Recommended security improvements include:
+
+- Password hashing.
+- Environment variables for secret keys.
+- Stronger request validation.
+- Role-based authorization.
+- Improved error handling.
+
+---
+
+## What I Learned
 
 Through this project, I practiced:
 
@@ -441,7 +528,7 @@ Through this project, I practiced:
 
 ---
 
-## 🔮 Future Improvements
+## Future Improvements
 
 - Password hashing.
 - Role-based authorization.
@@ -452,10 +539,11 @@ Through this project, I practiced:
 - Docker Compose support.
 - Dedicated appointment blueprint.
 - Pagination and filtering.
+- Environment-based configuration.
 
 ---
 
-## 👤 Author
+## Author
 
 **Miguel Ángel de Alba y Pérez**
 
@@ -464,6 +552,6 @@ Through this project, I practiced:
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License.
