@@ -1,146 +1,469 @@
-# Proyecto Final Python C1 — OdontoCare
+# 🦷 OdontoCare API
 
-## Introducción
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST_API-black?logo=flask&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
+![SQLite](https://img.shields.io/badge/Database-SQLite-07405E?logo=sqlite&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/ORM-SQLAlchemy-red)
+![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-El objetivo principal de este proyecto es integrar los distintos contenidos del curso y aplicarlos al desarrollo de una solución backend completa y funcional. Para ello, el estudiante deberá implementar un sistema que combine los siguientes componentes fundamentales:
+OdontoCare API is a backend REST API built with **Python**, **Flask**, **SQLAlchemy**, **SQLite** and **JWT authentication**.
 
-* **Framework Backend**: Desarrollo de una API REST utilizando Flask, organizada de forma profesional mediante Blueprints para asegurar modularidad y escalabilidad.
-* **Persistencia de Datos**: Uso de una base de datos SQLite, gestionada a través de SQLAlchemy como ORM para modelar entidades, relaciones y operaciones CRUD.
-* **Seguridad**: Implementación de un mecanismo de autenticación basado en tokens, garantizando el acceso seguro a los distintos recursos del sistema.
-* **Cliente Externo**: Creación de un script independiente en Python que consuma los servicios de la API utilizando la biblioteca `requests`, demostrando la correcta interacción entre cliente y servidor.
-* **Arquitectura Distribuida y Comunicación entre Servicios**: Creación de imágenes en Docker.
-
-Este objetivo busca consolidar las competencias del nivel C1, permitiendo al estudiante demostrar su capacidad para diseñar, desarrollar e integrar un backend completo con un enfoque profesional.
-
----
-
-## Escenario del Proyecto
-
-Una red de clínicas dentales ha decidido modernizar sus operaciones creando una aplicación a la medida para gestionar las citas de los pacientes y la disponibilidad de los odontólogos. Actualmente, el sistema se maneja de forma manual, lo que provoca errores frecuentes, duplicidad de información y falta de trazabilidad en los procesos administrativos.
-
-Como desarrollador backend asignado al proyecto, tu misión consiste en diseñar y construir una solución integral, robusta y escalable, que permita cubrir todas las necesidades del nuevo sistema de gestión **OdontoCare**. Para ello, se requiere el desarrollo de una API RESTful profesional, siguiendo buenas prácticas de arquitectura de software, seguridad y persistencia de datos.
-
-El sistema debe permitir la administración eficiente de la información mediante los siguientes módulos esenciales:
-
-* Pacientes
-* Doctores
-* Centros médicos o clínicas
-* Citas médicas
-
-Toda la información gestionada por la API debe persistir en una base de datos confiable. Además, el acceso a los recursos debe estar controlado mediante un mecanismo de autenticación basado en tokens (JWT o similar), garantizando que solo los usuarios autorizados puedan interactuar con los datos.
-
-El formato de comunicación de todos los servicios será exclusivamente **JSON**, por lo que cada endpoint debe responder consistentemente en este formato, tanto en operaciones exitosas como en el manejo de errores.
-
-El estudiante deberá definir y organizar adecuadamente la estructura del proyecto. Adicionalmente, deberá incluir un archivo `requirements.txt` para cada proyecto, en el cual se especifiquen todas las librerías y dependencias necesarias, incorporando aquellas que considere pertinentes para el correcto desarrollo de la actividad.
+The project simulates the backend system of a dental clinic network, allowing authenticated users to manage **patients**, **doctors**, **clinics** and **appointments** through JSON-based endpoints.
 
 ---
 
-## Objetivos Principales del Sistema
+## 🚀 Main Features
 
-* Diseñar una API RESTful organizada, modular y mantenible.
-* Implementar operaciones CRUD para pacientes, doctores, centros y citas.
-* Garantizar la persistencia de la información en una base de datos (SQL o NoSQL).
-* Incorporar un sistema de autenticación segura por tokens.
-* Asegurar que todas las respuestas se entreguen en formato JSON.
-* Aplicar buenas prácticas como validación de datos, manejo de excepciones, paginación y documentación básica del API.
-* Implementar una arquitectura distribuida basada en contenedores Docker.
-
----
-
-## Arquitectura de la Solución
-
-Para garantizar un desarrollo ordenado, escalable y alineado con buenas prácticas de ingeniería de software, la API debe implementarse utilizando una arquitectura modular basada en **Blueprints de Flask**. Esto permitirá separar la lógica del sistema por dominios funcionales, facilitando su mantenimiento, comprensión y reutilización.
-
-La solución no debe concentrar todo el código en un solo archivo. En su lugar, se exige una estructura organizada que distribuya la lógica en módulos claros y coherentes. La API deberá estructurarse, como mínimo, con los siguientes componentes:
+- JWT-based authentication.
+- User registration and login.
+- CRUD operations for patients.
+- CRUD operations for doctors.
+- CRUD operations for clinics.
+- CRUD operations for appointments.
+- Appointment validation to avoid doctor scheduling conflicts.
+- Modular Flask structure using Blueprints.
+- SQLite database managed with SQLAlchemy.
+- External Python client using `requests`.
+- Initial CSV data loading script.
+- Docker-ready configuration.
 
 ---
 
-### auth_bp — Autenticación y Gestión de Usuarios
+## 🧱 Project Architecture
 
-Encargado de todas las operaciones relacionadas con el acceso seguro al sistema. Debe incluir:
-
-* Registro de usuarios autorizados.
-* Inicio de sesión mediante validación de credenciales.
-* Generación y validación de tokens de autenticación (JWT).
-* Manejo de errores de acceso.
-
-Este módulo garantiza que todas las acciones dentro del sistema sean realizadas solo por usuarios autenticados.
-
----
-
-### admin_bp — Administración y Gestión de Centros, Pacientes y Doctores
-
-Módulo orientado a tareas administrativas, encargado de configurar los elementos base del sistema. Debe incluir:
-
-* Creación de entidades principales: centros médicos, pacientes y doctores.
-* Carga de datos, tanto masiva como individual, utilizando archivos en formato JSON cuando sea requerido.
-* Opciones de consulta para todos los tipos de registros, permitiendo:
-
-  * Búsqueda individual por ID.
-  * Visualización opcional de una lista completa de registros.
-
-Este módulo está diseñado para usuarios con roles administrativos o de gestión.
-
----
-
-### citas_bp — Gestión Operativa de Citas
-
-Responsable del núcleo funcional de **OdontoCare**: la planificación, administración y control de citas médicas. Debe incluir:
-
-* Creación, actualización, consulta y eliminación de citas.
-* Validación de disponibilidad de doctores y centros.
-* Reglas operativas para evitar conflictos en la agenda.
-* Respuestas en formato JSON con mensajes claros y estructurados.
-
-Este módulo será el más utilizado durante la operación diaria d
-
-**Nota**: El resto de la actividad se encuentra descrito en el enunciado del ejercicio. El estudiante debe leer detenidamente cada uno de los puntos de la actividad para desarrollar correctamente el ejercicio. 
+```text
+odontocare-api/
+│
+├── odontocare/
+│   ├── app.py                  # Main Flask application factory
+│   ├── extensions.py           # SQLAlchemy and JWT extensions
+│   ├── cliente.py              # External API client example
+│   │
+│   ├── auth_bp/
+│   │   ├── __init__.py
+│   │   └── routes.py           # Authentication routes
+│   │
+│   ├── admin_bp/
+│   │   ├── __init__.py
+│   │   └── routes.py           # Admin, CRUD and appointment routes
+│   │
+│   ├── citas_bp/
+│   │   └── __init__.py
+│   │
+│   ├── models/
+│   │   ├── user.py
+│   │   ├── patient.py
+│   │   ├── doctor.py
+│   │   ├── centro.py
+│   │   └── cita.py
+│   │
+│   └── utils/
+│
+├── carga_inicial.py            # CSV data loading and API test script
+├── datos.csv                   # Initial sample data
+├── requirements.txt            # Project dependencies
+├── Dockerfile                  # Docker image configuration
+├── README.md
+└── .gitignore
+```
 
 ---
 
-## Requisitos de Entrega y Demostración
+## 🔄 API Flow
 
-La entrega final del proyecto no solo incluye el código fuente, sino también la demostración práctica y la evidencia del correcto funcionamiento del sistema basado en microservicios.
-
----
-
-### Código Funcional (Fork en Git)
-
-El requisito fundamental es la entrega del código fuente completo y funcional.
-
-* **Plataforma**: El código debe estar alojado en un repositorio Git.
-* **Contenido**: El repositorio debe incluir todos los componentes del sistema **OdontoCare**, siguiendo la arquitectura distribuida definida, con servicios independientes para **Usuarios/Administración** y **Citas**.
-* El estudiante debe desarrollar y presentar un conjunto de scripts que demuestren de forma práctica el funcionamiento de los servicios y su correcta interacción.
-
----
-
-### Pruebas de Integración (Opcional)
-
-De forma opcional, se pueden incluir o desarrollar pruebas de integración que validen la comunicación entre los distintos servicios y el acceso externo a los endpoints expuestos.
-
-Las pruebas de integración podrán incluir cualquiera de los siguientes métodos:
-
-* Scripts que realicen llamadas directas a los endpoints del servicio (utilizando librerías HTTP o comandos como `curl`).
-* Implementación de pruebas unitarias utilizando **unittest** o el módulo **flask.testing**.
+```mermaid
+flowchart TD
+    A[Client / External Script] --> B[Flask REST API]
+    B --> C[Auth Blueprint]
+    B --> D[Admin Blueprint]
+    C --> E[JWT Authentication]
+    D --> F[Patients CRUD]
+    D --> G[Doctors CRUD]
+    D --> H[Clinics CRUD]
+    D --> I[Appointments CRUD]
+    F --> J[(SQLite Database)]
+    G --> J
+    H --> J
+    I --> J
+```
 
 ---
 
-### Documentación de Pruebas de Endpoints
+## 🛠 Tech Stack
 
-Se deberá entregar documentación o scripts que incluyan, de forma clara y ordenada, la siguiente información para cada prueba de endpoint realizada:
-
-* **Endpoint utilizado**: Ruta completa del servicio REST.
-* **Archivo de entrada**: Cuerpo de la solicitud enviado, obligatoriamente en formato **JSON**.
+| Area | Technology |
+|---|---|
+| Language | Python |
+| Backend Framework | Flask |
+| ORM | SQLAlchemy |
+| Authentication | Flask-JWT-Extended |
+| Database | SQLite |
+| External Client | Requests |
+| Containerization | Docker |
 
 ---
 
-### Video Explicativo
+## ⚙️ Installation
 
-Se requiere una demostración visual, clara y concisa del aplicativo desarrollado.
+### 1. Clone the repository
 
-**Requisitos del video:**
+```bash
+git clone https://github.com/miguelangeldealba/odontocare-api.git
+cd odontocare-api
+```
 
-* **Duración máxima**: 5 minutos.
-* **Contenido**: Debe evidenciar claramente el funcionamiento completo del aplicativo, incluyendo la interacción entre los microservicios.
-* **Funcionamiento**: Mostrar el flujo de trabajo del sistema, desde la inicialización de los servicios hasta la creación de una cita médica, destacando la comunicación RESTful entre los módulos.
+### 2. Create a virtual environment
 
+```bash
+python -m venv venv
+```
+
+### 3. Activate the virtual environment
+
+#### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+#### macOS / Linux
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the API
+
+```bash
+python odontocare/app.py
+```
+
+The API will be available at:
+
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+## 🐳 Run with Docker
+
+Build the image:
+
+```bash
+docker build -t odontocare-api .
+```
+
+Run the container:
+
+```bash
+docker run -p 5000:5000 odontocare-api
+```
+
+The API will be available at:
+
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+## 🔐 Authentication
+
+Most administrative endpoints require a JWT token.
+
+### Register user
+
+```http
+POST /register
+```
+
+Example body:
+
+```json
+{
+  "username": "admin",
+  "password": "admin"
+}
+```
+
+### Login
+
+```http
+POST /login
+```
+
+Example body:
+
+```json
+{
+  "username": "admin",
+  "password": "admin"
+}
+```
+
+Example response:
+
+```json
+{
+  "token": "jwt_access_token"
+}
+```
+
+Use the token in protected endpoints:
+
+```http
+Authorization: Bearer jwt_access_token
+```
+
+---
+
+## 📌 API Endpoints
+
+### General
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| GET | `/` | No | API health check |
+
+### Authentication
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| POST | `/register` | No | Register a new user |
+| POST | `/login` | No | Login and obtain JWT token |
+
+### Users
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| POST | `/admin/usuario` | Yes | Create a new user |
+
+### Patients
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| POST | `/admin/pacientes` | Yes | Create a patient |
+| GET | `/admin/pacientes` | Yes | List all patients |
+| GET | `/admin/pacientes/<id>` | Yes | Get patient by ID |
+| PUT | `/admin/pacientes/<id>` | Yes | Update patient |
+| DELETE | `/admin/pacientes/<id>` | Yes | Delete patient |
+
+### Doctors
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| POST | `/admin/doctores` | Yes | Create a doctor |
+| GET | `/admin/doctores` | Yes | List all doctors |
+| GET | `/admin/doctores/<id>` | Yes | Get doctor by ID |
+| PUT | `/admin/doctores/<id>` | Yes | Update doctor |
+| DELETE | `/admin/doctores/<id>` | Yes | Delete doctor |
+
+### Clinics
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| POST | `/admin/centros` | Yes | Create a clinic |
+| GET | `/admin/centros` | Yes | List all clinics |
+| GET | `/admin/centros/<id>` | Yes | Get clinic by ID |
+| PUT | `/admin/centros/<id>` | Yes | Update clinic |
+| DELETE | `/admin/centros/<id>` | Yes | Delete clinic |
+
+### Appointments
+
+| Method | Endpoint | Auth | Description |
+|---|---|---|---|
+| POST | `/admin/citas` | Yes | Create an appointment |
+| GET | `/admin/citas` | Yes | List all appointments |
+| GET | `/admin/citas/<id>` | Yes | Get appointment by ID |
+| PUT | `/admin/citas/<id>` | Yes | Update appointment |
+| DELETE | `/admin/citas/<id>` | Yes | Delete appointment |
+
+---
+
+## 🧪 Usage Examples
+
+### 1. Register a user
+
+```bash
+curl -X POST http://127.0.0.1:5000/register \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin"}'
+```
+
+### 2. Login
+
+```bash
+curl -X POST http://127.0.0.1:5000/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin"}'
+```
+
+### 3. Create a patient
+
+```bash
+curl -X POST http://127.0.0.1:5000/admin/pacientes \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"nombre":"Juan Pérez","telefono":"666111222","estado":"ACTIVO"}'
+```
+
+### 4. Create a doctor
+
+```bash
+curl -X POST http://127.0.0.1:5000/admin/doctores \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"nombre":"Carlos García","especialidad":"Ortodoncia"}'
+```
+
+### 5. Create a clinic
+
+```bash
+curl -X POST http://127.0.0.1:5000/admin/centros \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"nombre":"Clínica Central","direccion":"Calle Mayor 12"}'
+```
+
+### 6. Create an appointment
+
+```bash
+curl -X POST http://127.0.0.1:5000/admin/citas \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"paciente_id":1,"doctor_id":1,"centro_id":1,"fecha":"2025-06-15","motivo":"Limpieza dental","estado":"PENDIENTE"}'
+```
+
+---
+
+## 📥 Initial Data Loading
+
+The project includes a CSV loading script:
+
+```bash
+python carga_inicial.py
+```
+
+This script performs:
+
+1. Login.
+2. CSV reading from `datos.csv`.
+3. Creation of patients, doctors and clinics.
+4. Creation of a sample appointment.
+5. Listing of appointments.
+
+---
+
+## 🧾 Sample Data
+
+The `datos.csv` file includes sample records for:
+
+- Patients.
+- Doctors.
+- Clinics.
+
+Example:
+
+```csv
+tipo,nombre,telefono,estado,especialidad,direccion
+paciente,Juan Perez,666111222,ACTIVO,,
+doctor,Carlos Garcia,,,Ortodoncia,
+centro,Clinica Central,,,,Calle Mayor 12
+```
+
+---
+
+## 📸 Screenshots
+
+Recommended screenshots to add:
+
+- API running in terminal.
+- Successful `/login` request.
+- Protected request using JWT.
+- Patient creation response.
+- Appointment creation response.
+- Docker container running.
+
+Suggested folder:
+
+```text
+docs/screenshots/
+```
+
+Example usage in README:
+
+```md
+![Login request](docs/screenshots/login.png)
+```
+
+---
+
+## ✅ Project Status
+
+Current version: **v1.0.0**
+
+Implemented:
+
+- Authentication.
+- JWT protection.
+- CRUD for patients.
+- CRUD for doctors.
+- CRUD for clinics.
+- CRUD for appointments.
+- SQLite persistence.
+- Dockerfile.
+- External client script.
+- Initial CSV data loading.
+
+---
+
+## 🧠 What I Learned
+
+Through this project, I practiced:
+
+- Building REST APIs with Flask.
+- Structuring projects with Blueprints.
+- Managing database models with SQLAlchemy.
+- Implementing JWT authentication.
+- Creating protected endpoints.
+- Working with external Python clients.
+- Loading data from CSV files.
+- Preparing a backend project for Docker.
+
+---
+
+## 🔮 Future Improvements
+
+- Password hashing.
+- Role-based authorization.
+- Request validation.
+- Improved error handling.
+- Unit and integration tests.
+- Swagger / OpenAPI documentation.
+- Docker Compose support.
+- Dedicated appointment blueprint.
+- Pagination and filtering.
+
+---
+
+## 👤 Author
+
+**Miguel Ángel de Alba y Pérez**
+
+- GitHub: [miguelangeldealba](https://github.com/miguelangeldealba)
+- LinkedIn: [Miguel Ángel de Alba](https://www.linkedin.com/in/miguel-angel-de-alba-y-p%C3%A9rez)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
